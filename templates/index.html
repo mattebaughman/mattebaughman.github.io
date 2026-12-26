@@ -68,15 +68,17 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap">
 
     <!-- CSS -->
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261226">
+    <style>
+{{ embed("stylesheet.css") }}    </style>
 
-    <script src="page.js?v=20261226"></script>
+    <script>
+{{ embed("page.js") }}    </script>
 </head>
 
 <body class="grey lighten-4">
 <main class="mainblock">
     <div class="headshot">
-        <img src="{{ config.overview.headshot }}" alt="Portrait of {{ config.overview.name }}" width="800" height="800"/>
+        <img src="{{ config.overview.headshot }}" alt="Portrait of {{ config.overview.name }}" width="240" height="240"/>
     </div>
 
     <h1 class="blue-grey-text text-darken-4">{{ config.overview.name }}</h1>
