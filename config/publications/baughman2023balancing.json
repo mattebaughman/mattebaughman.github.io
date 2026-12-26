@@ -6,9 +6,9 @@
         "Ian T. Foster",
         "Kyle Chard"
     ],
-    "venue": "PerCom Workshops 2023",
-    "awards": null,
-    "tldr": "We characterize the accuracy, cost, and time trade-offs inherent to federated learning across heterogeneous devices and show how informed configuration improves outcomes.",
+    "venue": "PerCom 2023",
+    "awards": "Best Paper, Work-in-Progress Track",
+    "tldr": "We show that, for slower devices in federated learning, it is generally more advantageous to reduce the number of epochs than the number of samples.",
     "paper": "publications/baughman2023balancing.pdf",
     "bibtex": "baughman2023balancing",
     "category": "ml",

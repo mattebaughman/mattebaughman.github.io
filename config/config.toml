@@ -5,7 +5,8 @@ static_dir = "./static"
 
 [overview]
 name = "Matt Baughman"
-titles = ["Postdoctoral Computational Scientist", "Princeton University & PPPL"]
+titles = ["Associate Computational Scientist", "Princeton University & PPPL"]
+affiliations = ["Princeton University", "Princeton Plasma Physics Laboratory"]
 headshot = "images/headshot.jpg"
 contacts = [
     { name = "email", link = "mailto:mbaughman123@gmail.com" },
@@ -17,26 +18,24 @@ contacts = [
 analytics = ""
 source = "https://github.com/mattebaughman/mattebaughman.github.io/"
 text = """
-Hi there!
-I'm a Postdoctoral Computational Scientist at <a href="https://www.princeton.edu/" target="_blank">Princeton</a>, working within the DOE's <a href="https://www.pppl.gov/" target="_blank">Princeton Plasma Physics Laboratory</a> with <a href="https://www.pppl.gov/people/shantenu-jha" target="_blank">Shantenu Jha</a>. Most of my current work is part of the DOE's Genesis Mission, building multi-agent systems that run scientific campaigns end to end: proposing experiments, executing simulations on leadership-class machines, and evaluating what comes back. I also work on the skill and context mechanisms those systems need to stay tractable as they grow.
-Before Princeton, I completed my Ph.D. in Computer Science with <a href="https://labs.globus.org" target="_blank">Globus Labs</a> at the <a href="https://cs.uchicago.edu/" target="_blank">University of Chicago</a> in August 2025, advised by <a href="https://cs.uchicago.edu/people/ian-foster/" target="_blank">Ian Foster</a> and <a href="https://kylechard.com/" target="_blank">Kyle Chard</a>. My dissertation was on cost-aware placement of work across heterogeneous, federated systems; I now work that same problem one layer up, with agents as the thing being placed.
-I completed my Bachelor's in Computer Science and Philosophy at <a href="https://minerva.edu/" target="_blank">Minerva University</a>, and have worked at <a href="https://www.anl.gov/" target="_blank">Argonne National Laboratory</a>, <a href="https://opinary.com/" target="_blank">Opinary</a>, and Google.
+Hi there! I am an Associate Computational Scientist at <a href="https://www.princeton.edu/" target="_blank">Princeton</a>, working within the DOE's <a href="https://www.pppl.gov/" target="_blank">Princeton Plasma Physics Laboratory</a>. At PPPL, I work in the AI for Science group with <a href="https://www.pppl.gov/people/shantenu-jha" target="_blank">Shantenu Jha</a>, building AI agents and foundation models for fusion energy as part of the DOE's <a href="https://genesis.energy.gov/" target="_blank">Genesis Mission</a>.
+Prior to Princeton, I completed my Ph.D. in Computer Science with <a href="https://labs.globus.org" target="_blank">Globus Labs</a> at the <a href="https://cs.uchicago.edu/" target="_blank">University of Chicago</a> in August 2025. I was advised by <a href="https://cs.uchicago.edu/people/ian-foster/" target="_blank">Ian Foster</a> and <a href="https://kylechard.com/" target="_blank">Kyle Chard</a>. My Ph.D. research spanned high-performance computing, distributed systems, and cost-aware computing.
+I completed my Bachelor's in Computer Science and Philosophy at <a href="https://minerva.edu/" target="_blank">Minerva University</a> and have experience at <a href="https://www.anl.gov/" target="_blank">Argonne National Laboratory</a>, <a href="https://opinary.com/" target="_blank">Opinary</a>, and Google.
 """
 
 [research]
 sections = [
-    { name = "Distributed Agentic Systems", text = "We are using AI agents to dynamically scale science, driving simulation, experimental, and discovery campaigns that decide for themselves what to run next and grow to meet the problem rather than the other way around." },
-    { name = "AI for Science", text = "We are putting foundation models and learned surrogates for fusion energy to work inside real optimization loops, coupling them to the simulation codes they stand in for and to the facilities those codes run on." },
-    { name = "Cost-aware Computing", text = "We are building scalable frameworks for highly distributed science workflows spanning dozens of computing sites and scaling to tens of thousands of compute nodes using novel cost-aware task placement algorithms and federated function-as-a-service infrastructure."}
+    { name = "Distributed Agentic Systems", text = "We are using AI agents to dynamically scale science, driving simulation, experimental, and discovery campaigns across multiple computing sites." },
+    { name = "AI for Science", text = "We are building smart surrogates and training foundation models at scale for fusion." },
+    { name = "Cost-aware Computing", text = "We are building scalable frameworks for highly distributed science workflows, designed to span dozens of computing sites and scale to tens of thousands of compute nodes, using novel cost-aware task placement algorithms and federated function-as-a-service infrastructure."}
 ]
 
 [projects]
 github = "https://github.com/mattebaughman/"
 links = [
-    { name = "Tritium Splash", description = "An agentic control loop for tritium-breeding blanket design, searching for configurations that sustain their own fuel supply. A campaign layer proposes and evaluates experiments while an inner orchestrator executes a declarative graph over neutronics, chemistry, materials, and quantum agents, each backed by a surrogate or the real simulation code depending on what a given facility can run.", link = "https://github.com/agents4science/tritium-splash-orchestrator/tree/new_arch", video = "https://www.youtube.com/watch?v=4I8GwLeplso" },
-    { name = "IGNOS", description = "An evolutionary and Bayesian outer loop over plasma profile parameters for core-edge integration, running one candidate per GPU against diffusion-model imputation and simulation surrogates, with every campaign and candidate tracked as nested experiment runs." },
-    { name = "Genesis Skills", description = "A portable agent-skill catalog for the DOE Genesis Mission, plus a dependency-free search engine that loads skills progressively instead of flat-loading the catalog into context, cutting the context cost of the catalog by roughly 19x. Skills must run from any agent harness, so nothing harness-specific is admitted." },
-    { name = "Genesis Agent Skills Onboarding Demo", description = "A single prompt plus a few agent skills that get any coding agent to build a working multi-agent optimization campaign: competing search strategies measured against a hidden response surface, with a skeptical aggregator that re-measures each claimed result before trusting it. Verified by clean-room rebuilds from the prompt alone.", link = "https://github.com/mattebaughman/science_skill_demo" },
+    { name = "Tritium Splash", description = "I co-lead Tritium Splash, a Genesis effort spanning laboratories, industry, and academia to find materials that can generate tritium for fusion fuel. I designed its agentic architecture, which coordinates agents for neutronics, chemistry, materials, and quantum chemistry across organizations and computing sites. Each laboratory contributes its scientific expertise and the agents coordinate the work.", link = "https://github.com/agents4science/tritium-splash-orchestrator/tree/new_arch", video = "https://www.youtube.com/watch?v=4I8GwLeplso" },
+    { name = "IGNOS", description = "We are building a foundation model to accelerate the rate of fusion science. I work on the outer loop around it, where a team of agents uses evolutionary and Bayesian search to find plasma profiles that keep the core hot without overheating the walls of the reactor. We run one candidate per GPU. Instead of waiting on a fully resolved simulation campaign for every idea, we can screen, rank, and refine many candidate plasma profiles quickly." },
+    { name = "Genesis Skills", description = "I lead an effort across the DOE national laboratories to centralize agentic procedural memory through skills. Skills are agent-first documentation. An agent can figure things out on its own, but skills help with reliability and efficiency. Genesis Skills was released publicly by DOE in October 2026 and is open for all to use across coding agents and computing systems.", link = "https://github.com/AI-ModCon/genesis-skills", talk = "https://cass.community/wg-ecosystem/seasons/2026-27/events/2026-12-07-genesis-skills-webinar/recap/" },
 ]
 
 [publications]
@@ -58,7 +57,7 @@ theses_dir = "./config/theses"
 
 [interests]
 sections = [
-    { name = "Minerva University", text = "I volunteer with my undergraduate alma mater as a guest instructor and on senior thesis committees, serve on the alumni council, and mentor students." },
-    { name = "DSI Summer Lab", text = "From 2021 to 2025 I coordinated the University of Chicago Data Science Institute's <a href=\"https://datascience.uchicago.edu/education/summer-lab/\" target=\"_blank\">Summer Lab</a> part-time, growing it from a dozen students recruited mostly by personal referral into one of the most selective data science research programs for high schoolers and undergraduates in the country." },
-    { name = "Aviation", text = "I had my pilot's license before my driver's license, have worked on building three different planes, and still make it to <a href=\"https://www.eaa.org/airventure\" target=\"_blank\">EAA</a> every year." },
+    { name = "Minerva University", text = "I volunteer with Minerva as a guest instructor, serve on senior thesis committees and the <a href=\"https://www.minerva.edu/alumni/\" target=\"_blank\">alumni council</a>, and mentor students." },
+    { name = "DSI Summer Lab", text = "From 2021 to 2025 I coordinated the University of Chicago Data Science Institute's <a href=\"https://datascience.uchicago.edu/education/summerlab/\" target=\"_blank\">Summer Lab</a> part-time, growing it from a small local program into one of the most selective data science research programs for high schoolers and undergrads in the country. I led application review and placed students with university and national lab mentors." },
+    { name = "Aviation", text = "I had my pilot's license before my driver's license, have worked on building three different planes, and still attend <a href=\"https://www.eaa.org/airventure\" target=\"_blank\">EAA</a> every year." },
 ]

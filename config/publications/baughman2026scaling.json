@@ -1,0 +1,14 @@
+{
+    "title": "Scaling Science with Agents and Skills",
+    "authors": ["Baughman et al."],
+    "venue": "In submission",
+    "tldr": "Most scientific agents today are built by hand for a single project, which does not scale well. We argue for two ways to scale them—a common interface that enables agents to create other agents, and skills shared across projects and institutions. We also discuss what still limits scaling, including verification, autonomy, cost, and evaluation.",
+    "bibtex": "baughman2026scaling",
+    "paper": null,
+    "preprint": null,
+    "publisher": null,
+    "year": 2026,
+    "month": 6,
+    "category": "systems",
+    "selected": true
+}

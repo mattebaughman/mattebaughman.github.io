@@ -1,7 +1,7 @@
 {% for interest in config.interests.sections %}
 <div class="bullet">
     <div>
-        <i class="material-icons">chevron_right</i>
+        <i class="material-icons" aria-hidden="true">chevron_right</i>
     </div>
     <div class="bullet-entry">
         <b>{{ interest.name }}:</b> {{ interest.text | safe }}

@@ -18,6 +18,8 @@ class Presentation(NamedTuple):
     slides: str | None = None
     poster: str | None = None
     video: str | None = None
+    event: str | None = None
+    event_label: str = "Event"
 
 
 def parse_presentation_json(pres_file: str) -> Presentation:
@@ -31,6 +33,8 @@ def parse_presentation_json(pres_file: str) -> Presentation:
             poster=attrs["poster"] if "poster" in attrs else None,
             slides=attrs["slides"] if "slides" in attrs else None,
             video=attrs["video"] if "video" in attrs else None,
+            event=attrs.get("event"),
+            event_label=attrs.get("event_label") or "Event",
             year=attrs["year"],
             month=attrs["month"],
             date_str=f"{calendar.month_abbr[attrs['month']]} {attrs['year']}",

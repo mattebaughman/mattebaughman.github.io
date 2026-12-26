@@ -20,7 +20,7 @@
     ],
     "venue": "BDCAT 2023",
     "awards": null,
-    "tldr": "We survey the infrastructure required to serve trillion-parameter AI models for science and lay out a vision for integrating such models with HPC facilities.",
+    "tldr": "We describe the software stack and interfaces required to serve models with more than a trillion parameters to the scientific community, along with the open problems in system design.",
     "paper": null,
     "bibtex": "hudson2023trillion",
     "category": "systems",

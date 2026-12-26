@@ -1,48 +1,27 @@
+{% from 'controls.html' import toggle, resource %}
 {% for thesis in theses %}
-<div class="bullet">
-<div>
-    <i class="material-icons">chevron_right</i>
-</div>
-<table id={{ thesis.tag }} cellspacing="0" cellpadding="0">
-    <tr><td>
+<article class="bullet" id="{{ thesis.tag }}">
+    <i class="material-icons" aria-hidden="true">chevron_right</i>
+    <div class="bullet-entry">
         <b>{{ thesis.title }}</b>
-        <span class="grey-text text-darken-1" style="padding-left: 6px;">[{{ thesis.date_str }}]</span>
-        <a href="#{{ thesis.tag }}" target="_self">
-            <i class="material-icons grey-text text-lighten-1 anchor-link">link</i>
+        <span class="date">[{{ thesis.date_str }}]</span>
+        <a href="#{{ thesis.tag }}" class="permalink" target="_self" aria-label="Link to {{ thesis.title }}">
+            <i class="material-icons anchor-link" aria-hidden="true">link</i>
         </a>
-    </td></tr>
-    <tr><td>
-        <a href="javascript:unhide('{{ thesis.tag }}_abstract')" target="_self" role="button" aria-expanded="false" aria-controls="{{ thesis.tag }}_abstract">Abstract</a> |
-        <a href="javascript:unhide('{{ thesis.tag }}_committee')" target="_self" role="button" aria-expanded="false" aria-controls="{{ thesis.tag }}_committee">Committee</a> |
-        {% if thesis.pdf %}
-        <a href="{{ thesis.pdf }}" target="_blank">PDF</a> |
-        {% endif %}
-        {% if thesis.slides %}
-        <a href="{{ thesis.slides }}" target="_blank">Slides</a> |
-        {% endif %}
-        {% if thesis.poster %}
-        <a href="{{ thesis.poster }}" target="_blank">Poster</a> |
-        {% endif %}
-        <em>{{ thesis.location }}</em>
-    </td></tr>
-    <tr><td>
-        <div id="{{ thesis.tag }}_abstract" class="hidden">
-            <div class="grey lighten-3 dropdown-box">
-                <div class="dropdown-box-inner">
-                <b>ABSTRACT:</b> {{ thesis.abstract | safe }}
-                </div>
-            </div>
+        <div class="actions">
+            {{ toggle('Abstract', thesis.tag ~ '_abstract', thesis.title) }}
+            {{ toggle('Committee', thesis.tag ~ '_committee', thesis.title) }}
+            {{ resource('PDF', thesis.pdf, thesis.title) }}
+            {{ resource('Slides', thesis.slides, thesis.title) }}
+            {{ resource('Poster', thesis.poster, thesis.title) }}
+            <em>{{ thesis.location }}</em>
         </div>
-    </td></tr>
-    <tr><td>
-        <div id="{{ thesis.tag }}_committee" class="hidden">
-            <div class="grey lighten-3 dropdown-box">
-                <div class="dropdown-box-inner">
-                <b>Committee:</b> {{ thesis.committee }}
-                </div>
-            </div>
+        <div id="{{ thesis.tag }}_abstract" class="dropdown-box">
+            <b>Abstract:</b> {{ thesis.abstract | safe }}
         </div>
-    </td></tr>
-</table>
-</div>
+        <div id="{{ thesis.tag }}_committee" class="dropdown-box">
+            <b>Committee:</b> {{ thesis.committee }}
+        </div>
+    </div>
+</article>
 {% endfor %}

@@ -58,6 +58,7 @@ class OverviewConfig:
     Attributes:
         name: Name of website owner.
         titles: List of titles/professions.
+        affiliations: Full organization names for the profile metadata.
         headshot: Path to headshot image.
         contacts: Mapping of contact type to link.
         analytics: Google Analytics ID.
@@ -72,6 +73,7 @@ class OverviewConfig:
     analytics: str
     source: str
     text: str
+    affiliations: list[str] = dataclasses.field(default_factory=list)
 
 
 @dataclasses.dataclass

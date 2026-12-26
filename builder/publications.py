@@ -36,6 +36,7 @@ class Publication(NamedTuple):
     preprint: str | None = None
     publisher: str | None = None
     selected: bool = False
+    unpublished: bool = False
 
 
 def get_bibtex_writer() -> BibTexWriter:
@@ -144,7 +145,12 @@ def load_publications(
         temp_database.entries = [bib]
         bib_str = bib_writer.write(temp_database)
 
-        pubs.append(pub._replace(bibtex=bib_str))
+        pubs.append(
+            pub._replace(
+                bibtex=bib_str,
+                unpublished=bib["ENTRYTYPE"] == "unpublished",
+            ),
+        )
 
     pubs.sort(key=lambda x: (x.year, x.month), reverse=True)
 

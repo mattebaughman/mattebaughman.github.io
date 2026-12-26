@@ -1,7 +1,7 @@
 {% for research in config.research.sections %}
 <div class="bullet">
     <div>
-        <i class="material-icons">chevron_right</i>
+        <i class="material-icons" aria-hidden="true">chevron_right</i>
     </div>
     <div class="bullet-entry">
         <b>{{ research.name }}:</b> {{ research.text | safe }}

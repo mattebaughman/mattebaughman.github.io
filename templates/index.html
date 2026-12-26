@@ -18,7 +18,7 @@
     <base target="_blank">
 
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ config.overview.name }} — {{ config.overview.titles | join(', ') }}.">
     <meta name="author" content="{{ config.overview.name }}">
 
@@ -27,6 +27,7 @@
     <meta property="og:type" content="profile">
     <meta property="og:title" content="{{ config.overview.name }} — {{ config.overview.titles | join(', ') }}">
     <meta property="og:description" content="{{ config.overview.name }} — {{ config.overview.titles | join(', ') }}.">
+    <meta property="og:image:alt" content="Portrait of {{ config.overview.name }}">
     <meta property="og:url" content="https://mattebaughman.com/">
     <meta property="og:image" content="https://mattebaughman.com/{{ config.overview.headshot }}">
     <meta name="twitter:card" content="summary">
@@ -37,13 +38,17 @@
             {% set _ = social_links.append(contact.link) %}
         {% endif %}
     {% endfor %}
+    {% set organizations = [] %}
+    {% for name in config.overview.affiliations or config.overview.titles[1:] %}
+        {% set _ = organizations.append({"@type": "Organization", "name": name}) %}
+    {% endfor %}
     <script type="application/ld+json">
         {{ {
             "@context": "https://schema.org",
             "@type": "Person",
             "name": config.overview.name,
             "jobTitle": config.overview.titles[0],
-            "affiliation": config.overview.titles[1] if config.overview.titles | length > 1 else None,
+            "affiliation": organizations,
             "url": "https://mattebaughman.com/",
             "image": "https://mattebaughman.com/" + config.overview.headshot,
             "sameAs": social_links,
@@ -65,57 +70,48 @@
     <!-- CSS -->
     <link rel="stylesheet" type="text/css" href="stylesheet.css">
 
-    <script>
-        function unhide(divID) {
-            var item = document.getElementById(divID);
-            if (item) {
-                var expanding = item.className == 'hidden';
-                item.className = expanding ? 'unhidden' : 'hidden';
-                var toggles = document.querySelectorAll('[aria-controls="' + divID + '"]');
-                for (var i = 0; i < toggles.length; i++) {
-                    toggles[i].setAttribute('aria-expanded', expanding ? 'true' : 'false');
-                }
-            }
-        }
-    </script>
+    <script src="page.js"></script>
 </head>
 
 <body class="grey lighten-4">
-<div class="mainblock">
+<main class="mainblock">
     <div class="headshot">
-        <img src="{{ config.overview.headshot }}" alt="Portrait of {{ config.overview.name }}" width="100%" height="100%"/>
+        <img src="{{ config.overview.headshot }}" alt="Portrait of {{ config.overview.name }}" width="800" height="800"/>
     </div>
 
     <h1 class="blue-grey-text text-darken-4">{{ config.overview.name }}</h1>
 
     <p class="blue-grey-text text-darken-3" id="h1-subheader">
-        {{ config.overview.titles | join(' // ') }}
+        {% for title in config.overview.titles %}
+        {% if not loop.first %}<span aria-hidden="true"> // </span>{% endif %}<span>{{ title }}</span>
+        {% endfor %}
     </p>
 
-    <div>
-        {% set pipe = joiner("|") %}
+    <ul class="contacts" aria-label="Contact and profiles">
         {% for contact in config.overview.contacts %}
-        {{ pipe() }} <a href="{{ contact.link }}" style="text-transform: uppercase">{{ contact.name }}</a>
+        <li><a href="{{ contact.link }}">{{ contact.name }}</a></li>
         {% endfor %}
-    </div>
+    </ul>
 
-    <p>{{ config.overview.text | safe }}</p>
+    {% for paragraph in config.overview.text.strip().split('\n\n') %}
+    <p>{{ paragraph | safe }}</p>
+    {% endfor %}
 
     <h2 id="research" class="blue-grey-text text-darken-4">
-        <i class="material-icons">science</i>
+        <i class="material-icons" aria-hidden="true">science</i>
         RESEARCH
-        <a href="#research" target="_self">
-            <i class="material-icons grey-text text-lighten-1 anchor-link">link</i>
+        <a href="#research" class="permalink" target="_self" aria-label="Link to research">
+            <i class="material-icons anchor-link" aria-hidden="true">link</i>
         </a>
     </h2>
     {% include 'research.html' %}
 
     {% if config.projects.links %}
     <h2 id="projects" class="blue-grey-text text-darken-4">
-        <i class="material-icons">engineering</i>
+        <i class="material-icons" aria-hidden="true">engineering</i>
         PROJECTS
-        <a href="#projects" target="_self">
-            <i class="material-icons grey-text text-lighten-1 anchor-link">link</i>
+        <a href="#projects" class="permalink" target="_self" aria-label="Link to projects">
+            <i class="material-icons anchor-link" aria-hidden="true">link</i>
         </a>
     </h2>
     {% include 'projects.html' %}
@@ -123,10 +119,10 @@
 
     {% if selected_publications %}
     <h2 id="selected-publications" class="blue-grey-text text-darken-4" style="margin-bottom: 4px;">
-        <i class="material-icons">star</i>
+        <i class="material-icons" aria-hidden="true">star</i>
         SELECTED PUBLICATIONS
-        <a href="#selected-publications" target="_self">
-            <i class="material-icons grey-text text-lighten-1 anchor-link">link</i>
+        <a href="#selected-publications" class="permalink" target="_self" aria-label="Link to selected publications">
+            <i class="material-icons anchor-link" aria-hidden="true">link</i>
         </a>
     </h2>
     <p class="blue-grey-text text-darken-3 h2-subheader">
@@ -138,10 +134,10 @@
 
     {% if theses %}
     <h2 id="theses" class="blue-grey-text text-darken-4">
-        <i class="material-icons">book</i>
+        <i class="material-icons" aria-hidden="true">book</i>
         THESES
-        <a href="#theses" target="_self">
-            <i class="material-icons grey-text text-lighten-1 anchor-link">link</i>
+        <a href="#theses" class="permalink" target="_self" aria-label="Link to theses">
+            <i class="material-icons anchor-link" aria-hidden="true">link</i>
         </a>
     </h2>
     {% include 'theses.html' %}
@@ -150,10 +146,10 @@
     {# ALL PUBLICATIONS section temporarily hidden. To restore, uncomment.
     {% if all_publications %}
     <h2 id="publications" class="blue-grey-text text-darken-4" style="margin-bottom: 4px;">
-        <i class="material-icons">article</i>
+        <i class="material-icons" aria-hidden="true">article</i>
         ALL PUBLICATIONS
-        <a href="#publications" target="_self">
-            <i class="material-icons grey-text text-lighten-1 anchor-link">link</i>
+        <a href="#publications" class="permalink" target="_self" aria-label="Link to publications">
+            <i class="material-icons anchor-link" aria-hidden="true">link</i>
         </a>
     </h2>
     <p class="blue-grey-text text-darken-3 h2-subheader">
@@ -168,30 +164,27 @@
     #}
 
     {% if presentations %}
-    <h2 id="presentations" class="blue-grey-text text-darken-4" style="margin-bottom: 4px;">
-        <i class="material-icons">co_present</i>
-        PRESENTATIONS
-        <a href="#presentations" target="_self">
-            <i class="material-icons grey-text text-lighten-1 anchor-link">link</i>
+    <h2 id="presentations" class="blue-grey-text text-darken-4">
+        <i class="material-icons" aria-hidden="true">mic</i>
+        INVITED TALKS
+        <a href="#presentations" class="permalink" target="_self" aria-label="Link to invited talks">
+            <i class="material-icons anchor-link" aria-hidden="true">link</i>
         </a>
     </h2>
-    <p class="blue-grey-text text-darken-3 h2-subheader">
-        <em>Ordered by most recent.</em>
-    </p>
     {% include 'presentations.html' %}
     {% endif %}
 
     {% if config.interests.sections %}
     <h2 id="interests" class="blue-grey-text text-darken-4">
-        <i class="material-icons">explore</i>
+        <i class="material-icons" aria-hidden="true">explore</i>
         SERVICE &amp; INTERESTS
-        <a href="#interests" target="_self">
-            <i class="material-icons grey-text text-lighten-1 anchor-link">link</i>
+        <a href="#interests" class="permalink" target="_self" aria-label="Link to interests">
+            <i class="material-icons anchor-link" aria-hidden="true">link</i>
         </a>
     </h2>
     {% include 'interests.html' %}
     {% endif %}
-</div>
+</main>
 
 <footer class="grey-text">
     <a href="{{ config.overview.source }}" class="grey-text">Source Code</a><br>

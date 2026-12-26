@@ -1,0 +1,31 @@
+{% macro toggle(label, id, title) -%}
+<button type="button" hidden aria-expanded="false" aria-controls="{{ id }}"
+        aria-label="{{ label }} for {{ title }}">{{ label }}</button>
+{%- endmacro %}
+
+{% macro resource(label, url, title) -%}
+{% if url %}<a href="{{ url }}" aria-label="{{ label }} for {{ title }}">{{ label }}</a>{% endif %}
+{%- endmacro %}
+
+{% macro publication_controls(pub, selected=false) %}
+{% set key = pub.bibtex_id ~ ('_selected' if selected else '') %}
+<div class="actions">
+    {{ toggle('TLDR', key ~ '_tldr', pub.title) }}
+    {{ resource('PDF', pub.paper, pub.title) }}
+    {% if not selected %}{{ toggle('Authors', key ~ '_authors', pub.title) }}{% endif %}
+    {{ resource('Website', pub.website, pub.title) }}
+    {{ resource('Code', pub.code, pub.title) }}
+    {{ resource('Poster', pub.poster, pub.title) }}
+    {{ resource('Slides', pub.slides, pub.title) }}
+    {{ resource('Publication', pub.publisher, pub.title) }}
+    {{ resource('Preprint', pub.preprint, pub.title) }}
+    {% if not pub.unpublished %}{{ toggle('BibTeX', key ~ '_bibtex', pub.title) }}{% endif %}
+</div>
+<div id="{{ key }}_tldr" class="dropdown-box"><b>TLDR:</b> {{ pub.tldr }}</div>
+{% if not selected %}
+<div id="{{ key }}_authors" class="dropdown-box"><b>Authors:</b> {{ pub.authors }}</div>
+{% endif %}
+{% if not pub.unpublished %}
+<pre id="{{ key }}_bibtex" class="dropdown-box">{{ pub.bibtex | trim }}</pre>
+{% endif %}
+{% endmacro %}

@@ -2,7 +2,6 @@
     "title": "ParaOpt: Automated Application Parameterization and Optimization for the Cloud",
     "authors": [
         "Chaofeng Wu",
-        "Ian T. Foster",
         "Ted Summer",
         "Zhuozhao Li",
         "Anna Woodard",
@@ -10,7 +9,8 @@
         "Matt Baughman",
         "Yadu N. Babuji",
         "Kyle Chard",
-        "Jason Pitt"
+        "Jason Pitt",
+        "Ian T. Foster"
     ],
     "venue": "CloudCom 2019",
     "awards": null,

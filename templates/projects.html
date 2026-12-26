@@ -2,12 +2,13 @@
 {% if project.name %}
 <div class="bullet">
     <div>
-        <i class="material-icons">chevron_right</i>
+        <i class="material-icons" aria-hidden="true">chevron_right</i>
     </div>
     <div class="bullet-entry">
         <b>{{ project.name }}:</b> {{ project.description }}
-        {% if project.link %}[<a href="{{ project.link }}">Code</a>]{% endif %}
-        {% if project.video %}[<a href="{{ project.video }}">Video</a>]{% endif %}
+        {% if project.link %}[<a href="{{ project.link }}" aria-label="Code for {{ project.name }}">Code</a>]{% endif %}
+        {% if project.video %}[<a href="{{ project.video }}" aria-label="Video for {{ project.name }}">Video</a>]{% endif %}
+        {% if project.talk %}[<a href="{{ project.talk }}" aria-label="Talk on {{ project.name }}">Talk</a>]{% endif %}
     </div>
 </div>
 {% endif %}
